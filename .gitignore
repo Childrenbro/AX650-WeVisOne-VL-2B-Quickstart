@@ -41,3 +41,13 @@
 **/.ruff_cache/
 **/.git/
 
+!/.github/workflows/ci.yml
+!/ci/check.py
+!/docs/*.md
+!/docs/images/input.png
+!/docs/images/detections.png
+!/docs/images/object_000_segmentation.png
+!/docs/images/object_000_preview.png
+!/docs/images/object_000_rgba.png
+!/docs/images/object_000_alpha.png
+!/docs/images/object_000_mask.png
