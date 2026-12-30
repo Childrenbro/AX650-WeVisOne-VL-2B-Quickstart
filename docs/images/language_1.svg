@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="644" viewBox="0 0 1120 644" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>language_1 修改前与修改后</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#667991"/></marker></defs>
+<rect x="0" y="0" width="1120" height="532" rx="9" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="494" y="12" width="132" height="508" rx="9" fill="#f1f5f9" stroke="none" stroke-width="1.6"/>
+<text x="560" y="45.5" font-size="18" font-weight="700" fill="#526780" text-anchor="middle">对应步骤</text>
+<text x="560" y="116.5" font-size="18" font-weight="700" fill="#435973" text-anchor="middle">起始层</text>
+<text x="560" y="200.5" font-size="18" font-weight="700" fill="#435973" text-anchor="middle">层间传递</text>
+<text x="560" y="284.5" font-size="18" font-weight="700" fill="#435973" text-anchor="middle">后六层</text>
+<text x="560" y="368.5" font-size="18" font-weight="700" fill="#435973" text-anchor="middle">输出</text>
+<text x="560" y="452.5" font-size="18" font-weight="700" fill="#435973" text-anchor="middle">下游</text>
+<rect x="20" y="12" width="460" height="54" rx="9" fill="#374960" stroke="none" stroke-width="1.6"/>
+<text x="250" y="48.0" font-size="25" font-weight="700" fill="white" text-anchor="middle">修改前</text>
+<rect x="36.0" y="83" width="428" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="250" y="117.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">第7层独立 axmodel</text>
+<rect x="36.0" y="167" width="428" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="250" y="201.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">主机搬运 BF16 hidden</text>
+<path d="M250 137 V152 H250 V164" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="36.0" y="251" width="428" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="250" y="285.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">逐层调用第8～13层</text>
+<path d="M250 221 V236 H250 V248" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="35.0" y="335" width="208" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="139" y="369.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">第13层 hidden</text>
+<path d="M250 305 V320 H139 V332" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="257.0" y="335" width="208" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="361" y="369.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">各层 KV</text>
+<path d="M250 305 V320 H361 V332" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="35.0" y="419" width="208" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="139" y="453.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">下一语言块</text>
+<path d="M139 389 V404 H139 V416" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="640" y="12" width="460" height="54" rx="9" fill="#12596a" stroke="none" stroke-width="1.6"/>
+<text x="870" y="48.0" font-size="25" font-weight="700" fill="white" text-anchor="middle">修改后</text>
+<rect x="656.0" y="83" width="428" height="54" rx="9" fill="#e5f0ff" stroke="#5086cd" stroke-width="1.6"/>
+<text x="870" y="117.9" font-size="22" font-weight="400" fill="#144781" text-anchor="middle">第7层单层量化图</text>
+<rect x="656.0" y="167" width="428" height="54" rx="9" fill="#fff0df" stroke="#df7729" stroke-width="1.6"/>
+<text x="870" y="201.9" font-size="22" font-weight="700" fill="#923906" text-anchor="middle">图内直接传递 BF16 hidden</text>
+<path d="M870 137 V152 H870 V164" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="656.0" y="251" width="428" height="54" rx="9" fill="#fff0df" stroke="#df7729" stroke-width="1.6"/>
+<text x="870" y="285.9" font-size="22" font-weight="700" fill="#923906" text-anchor="middle">串接第8～13层量化图</text>
+<path d="M870 221 V236 H870 V248" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="655.0" y="335" width="208" height="54" rx="9" fill="#fff0df" stroke="#df7729" stroke-width="1.6"/>
+<text x="759" y="369.9" font-size="22" font-weight="700" fill="#923906" text-anchor="middle">第13层 hidden</text>
+<path d="M870 305 V320 H759 V332" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="877.0" y="335" width="208" height="54" rx="9" fill="#fff0df" stroke="#df7729" stroke-width="1.6"/>
+<text x="981" y="369.9" font-size="22" font-weight="700" fill="#923906" text-anchor="middle">七对独立 KV</text>
+<path d="M870 305 V320 H981 V332" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="655.0" y="419" width="208" height="54" rx="9" fill="#f7f9fc" stroke="#b6c3d4" stroke-width="1.6"/>
+<text x="759" y="453.9" font-size="22" font-weight="400" fill="#253c56" text-anchor="middle">下一语言块</text>
+<path d="M759 389 V404 H759 V416" fill="none" stroke="#667991" stroke-width="2" marker-end="url(#a)"/>
+<rect x="172" y="493" width="16" height="16" rx="4" fill="#5086cd" stroke="none" stroke-width="1.6"/>
+<text x="284" y="507.1" font-size="17" font-weight="400" fill="#435973" text-anchor="middle">官方实现或参考</text>
+<rect x="468" y="493" width="16" height="16" rx="4" fill="#df7729" stroke="none" stroke-width="1.6"/>
+<text x="580" y="507.1" font-size="17" font-weight="400" fill="#435973" text-anchor="middle">项目新增或修改</text>
+<rect x="764" y="493" width="16" height="16" rx="4" fill="#94a5bb" stroke="none" stroke-width="1.6"/>
+<text x="876" y="507.1" font-size="17" font-weight="400" fill="#435973" text-anchor="middle">原链路或共用步骤</text>
+<rect y="532" width="1120" height="112" fill="#f6f8fb"/><text x="30" y="559" font-size="19" font-weight="700" fill="#354761">计算逻辑</text><text x="142" y="559" font-size="19" fill="#213652">第7～13层沿用单层量化图，层间仍传递 BF16 hidden</text><text x="30" y="592" font-size="19" font-weight="700" fill="#144781">参考来源</text><text x="142" y="592" font-size="19" fill="#213652">AXERA Qwen3-VL 提供 llm_build2 示例，Pulsar2 提供单层构图接口</text><text x="30" y="625" font-size="19" font-weight="700" fill="#923906">项目适配</text><text x="142" y="625" font-size="19" fill="#213652">将主机传递改为图内连接，统一导出第13层 hidden 和七对 KV</text></svg>
