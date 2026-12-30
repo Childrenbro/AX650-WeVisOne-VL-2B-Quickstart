@@ -1,0 +1,27 @@
+{
+  "model_type": "QuantAxModel",
+  "npu_mode": "NPU3",
+  "input_processors": [
+    {
+      "tensor_name": "s1_block0_nhwc",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "s1_base_logits_hw_t",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    }
+  ],
+  "output_processors": [
+    {
+      "tensor_name": "DEFAULT",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}

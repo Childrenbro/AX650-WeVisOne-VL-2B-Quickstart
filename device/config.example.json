@@ -1,0 +1,10 @@
+{
+  "image_path": "livingroom.jpg",
+  "task": "matting",
+  "query": "sofa",
+  "max_new_tokens": 256,
+  "model_server": "192.0.2.10",
+  "model_port": 19146,
+  "asset_dir": "assets",
+  "output_root": "results"
+}

@@ -1,0 +1,20 @@
+{
+  "image_token_id": 151655,
+  "obj_token_id": 152678,
+  "vocab_size": 152680,
+  "eos_token_ids": [
+    151645,
+    151645,
+    151643
+  ],
+  "hidden_size": 2048,
+  "grid_thw": [
+    1,
+    40,
+    40
+  ],
+  "spatial_merge_size": 2,
+  "max_prompt_tokens": 1280,
+  "context_capacity": 2047,
+  "tokenizers_version": "0.22.2"
+}

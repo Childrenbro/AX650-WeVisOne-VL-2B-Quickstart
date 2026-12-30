@@ -1,0 +1,48 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "onnx_opt": {
+    "save_tensors_data": true
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "/blocks.5/Add_1_output_0",
+        "calibration_dataset": "vision/calib/vision_1.tar",
+        "calibration_size": 128,
+        "calibration_format": "Numpy"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "conv_bias_data_type": "FP32",
+    "enable_smooth_quant": true,
+    "disable_auto_refine_scale": true,
+    "layer_configs": [
+      {
+        "start_tensor_names": [
+          "DEFAULT"
+        ],
+        "end_tensor_names": [
+          "DEFAULT"
+        ],
+        "data_type": "U16"
+      }
+    ]
+  },
+  "input_processors": [],
+  "output_processors": [
+    {
+      "tensor_name": "/blocks.11/Add_1_output_0",
+      "output_dtype": "FP32"
+    },
+    {
+      "tensor_name": "deepstack_feature_1",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "npu_perf": false
+  }
+}

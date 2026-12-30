@@ -1,0 +1,166 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "onnx_opt": {
+    "save_tensors_data": true
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "image",
+        "calibration_dataset": "pixel/calib/decoder_2a/input_00.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "semantic_s2_nhwc",
+        "calibration_dataset": "pixel/calib/decoder_2a/input_01.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "feature_s2_nhwc",
+        "calibration_dataset": "pixel/calib/decoder_2a/input_02.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "/Squeeze_output_0",
+        "calibration_dataset": "pixel/calib/decoder_2a/input_03.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "mask_logits_aux",
+        "calibration_dataset": "pixel/calib/decoder_2a/input_04.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      }
+    ],
+    "layer_configs": [
+      {
+        "op_type": "DEFAULT",
+        "data_type": "U16",
+        "weight_data_type": "S8"
+      },
+      {
+        "op_types": [
+          "ReduceMean",
+          "Sqrt",
+          "Softmax",
+          "InstanceNormalization",
+          "LayerNormalization",
+          "Div"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "op_type": "Conv",
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "FP32"
+      },
+      {
+        "op_types": [
+          "Add",
+          "Mul",
+          "Concat",
+          "Gelu"
+        ],
+        "data_type": "U16"
+      },
+      {
+        "layer_names": [
+          "/highres_refine/rgb_s1/rgb_s1.1/ReduceMean",
+          "/highres_refine/rgb_s1/rgb_s1.1/ReduceMean_1",
+          "/highres_refine/rgb_s1/rgb_s1.1/Sub",
+          "/highres_refine/rgb_s1/rgb_s1.1/Mul",
+          "/highres_refine/rgb_s1/rgb_s1.1/ReduceMean_2",
+          "/highres_refine/rgb_s1/rgb_s1.1/ReduceMean_3",
+          "/highres_refine/rgb_s1/rgb_s1.1/Add",
+          "/highres_refine/rgb_s1/rgb_s1.1/Sqrt",
+          "/highres_refine/rgb_s1/rgb_s1.1/Div",
+          "/highres_refine/rgb_s1/rgb_s1.1/Mul_1",
+          "/highres_refine/rgb_s1/rgb_s1.1/Add_1",
+          "/highres_refine/previous_s1/previous_s1.1/ReduceMean",
+          "/highres_refine/previous_s1/previous_s1.1/ReduceMean_1",
+          "/highres_refine/previous_s1/previous_s1.1/Sub",
+          "/highres_refine/previous_s1/previous_s1.1/Mul",
+          "/highres_refine/previous_s1/previous_s1.1/ReduceMean_2",
+          "/highres_refine/previous_s1/previous_s1.1/ReduceMean_3",
+          "/highres_refine/previous_s1/previous_s1.1/Add",
+          "/highres_refine/previous_s1/previous_s1.1/Sqrt",
+          "/highres_refine/previous_s1/previous_s1.1/Div",
+          "/highres_refine/previous_s1/previous_s1.1/Mul_1",
+          "/highres_refine/previous_s1/previous_s1.1/Add_1"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/rgb_s1/rgb_s1.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/rgb_s1/rgb_s1.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/previous_s1/previous_s1.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/previous_s1/previous_s1.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": false,
+    "precision_analysis": false,
+    "disable_auto_refine_scale": true
+  },
+  "input_processors": [
+    {
+      "tensor_name": "image",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "semantic_s2_nhwc",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "feature_s2_nhwc",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "/Squeeze_output_0",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "mask_logits_aux",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    }
+  ],
+  "output_processors": [
+    {
+      "tensor_name": "DEFAULT",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}

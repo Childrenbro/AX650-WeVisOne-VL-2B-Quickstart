@@ -1,0 +1,465 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "onnx_opt": {
+    "save_tensors_data": true
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "image",
+        "calibration_dataset": "pixel/calib/decoder_0/input_00.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "visual_5",
+        "calibration_dataset": "pixel/calib/decoder_0/input_01.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "visual_11",
+        "calibration_dataset": "pixel/calib/decoder_0/input_02.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "visual_17",
+        "calibration_dataset": "pixel/calib/decoder_0/input_03.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "visual_23",
+        "calibration_dataset": "pixel/calib/decoder_0/input_04.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "t_seg",
+        "calibration_dataset": "pixel/calib/decoder_0/input_05.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "box_fourier",
+        "calibration_dataset": "pixel/calib/decoder_0/input_06.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "box_cxcywh",
+        "calibration_dataset": "work/pixel/input_07.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      }
+    ],
+    "layer_configs": [
+      {
+        "op_type": "DEFAULT",
+        "data_type": "U16",
+        "weight_data_type": "S8"
+      },
+      {
+        "data_type": "FP32",
+        "op_types": [
+          "ReduceMean",
+          "Sqrt",
+          "Softmax",
+          "InstanceNormalization",
+          "Div"
+        ],
+        "output_data_type": "FP32"
+      },
+      {
+        "op_type": "LayerNormalization",
+        "data_type": "U16",
+        "output_data_type": "U16"
+      },
+      {
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "layer_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.0/Conv",
+          "/visual_encoder/input_proj.1/input_proj.1.0/Conv",
+          "/visual_encoder/input_proj.2/input_proj.2.0/Conv",
+          "/visual_encoder/input_proj.3/input_proj.3.0/Conv"
+        ],
+        "output_data_type": "FP32"
+      },
+      {
+        "op_types": [
+          "Add",
+          "Gelu"
+        ],
+        "data_type": "U16",
+        "output_data_type": "U16"
+      },
+      {
+        "layer_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.0/Conv",
+          "/visual_encoder/input_proj.1/input_proj.1.0/Conv",
+          "/visual_encoder/input_proj.2/input_proj.2.0/Conv",
+          "/visual_encoder/input_proj.3/input_proj.3.0/Conv",
+          "/pixel_fusion/fpn/output.0/output.0.0/Conv",
+          "/pixel_fusion/fpn/output.1/output.1.0/Conv",
+          "/pixel_fusion/fpn/output.2/output.2.0/Conv",
+          "/pixel_fusion/cnn/net/net.0/Conv",
+          "/pixel_fusion/cnn/net/net.3/Conv",
+          "/pixel_fusion/fpn_proj/Conv"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "FP32"
+      },
+      {
+        "layer_names": [
+          "/mask_predictor/kernel/kernel.0/Gemm",
+          "/mask_predictor/kernel/kernel.2/Gemm"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "FP32"
+      },
+      {
+        "layer_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatMean0",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatMean1",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatSub",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatSquare",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatVar0",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatVar1",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatEpsilonAdd",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatSqrt",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatDiv",
+          "/visual_encoder/input_proj.0/input_proj.0.1/Mul",
+          "/visual_encoder/input_proj.0/input_proj.0.1/Add",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatMean0",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatMean1",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatSub",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatSquare",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatVar0",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatVar1",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatEpsilonAdd",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatSqrt",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatDiv",
+          "/visual_encoder/input_proj.1/input_proj.1.1/Mul",
+          "/visual_encoder/input_proj.1/input_proj.1.1/Add",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatMean0",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatMean1",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatSub",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatSquare",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatVar0",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatVar1",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatEpsilonAdd",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatSqrt",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatDiv",
+          "/visual_encoder/input_proj.2/input_proj.2.1/Mul",
+          "/visual_encoder/input_proj.2/input_proj.2.1/Add",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatMean0",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatMean1",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatSub",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatSquare",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatVar0",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatVar1",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatEpsilonAdd",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatSqrt",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatDiv",
+          "/visual_encoder/input_proj.3/input_proj.3.1/Mul",
+          "/visual_encoder/input_proj.3/input_proj.3.1/Add",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatMean0",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatMean1",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatSub",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatSquare",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatVar0",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatVar1",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatEpsilonAdd",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatSqrt",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatDiv",
+          "/pixel_fusion/fpn/output.0/output.0.1/Mul",
+          "/pixel_fusion/fpn/output.0/output.0.1/Add",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatMean0",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatMean1",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatSub",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatSquare",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatVar0",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatVar1",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatEpsilonAdd",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatSqrt",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatDiv",
+          "/pixel_fusion/fpn/output.1/output.1.1/Mul",
+          "/pixel_fusion/fpn/output.1/output.1.1/Add",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatMean0",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatMean1",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatSub",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatSquare",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatVar0",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatVar1",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatEpsilonAdd",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatSqrt",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatDiv",
+          "/pixel_fusion/fpn/output.2/output.2.1/Mul",
+          "/pixel_fusion/fpn/output.2/output.2.1/Add",
+          "/pixel_fusion/cnn/net/net.1/StatMean0",
+          "/pixel_fusion/cnn/net/net.1/StatMean1",
+          "/pixel_fusion/cnn/net/net.1/StatSub",
+          "/pixel_fusion/cnn/net/net.1/StatSquare",
+          "/pixel_fusion/cnn/net/net.1/StatVar0",
+          "/pixel_fusion/cnn/net/net.1/StatVar1",
+          "/pixel_fusion/cnn/net/net.1/StatEpsilonAdd",
+          "/pixel_fusion/cnn/net/net.1/StatSqrt",
+          "/pixel_fusion/cnn/net/net.1/StatDiv",
+          "/pixel_fusion/cnn/net/net.1/Mul",
+          "/pixel_fusion/cnn/net/net.1/Add",
+          "/pixel_fusion/cnn/net/net.4/StatMean0",
+          "/pixel_fusion/cnn/net/net.4/StatMean1",
+          "/pixel_fusion/cnn/net/net.4/StatSub",
+          "/pixel_fusion/cnn/net/net.4/StatSquare",
+          "/pixel_fusion/cnn/net/net.4/StatVar0",
+          "/pixel_fusion/cnn/net/net.4/StatVar1",
+          "/pixel_fusion/cnn/net/net.4/StatEpsilonAdd",
+          "/pixel_fusion/cnn/net/net.4/StatSqrt",
+          "/pixel_fusion/cnn/net/net.4/StatDiv",
+          "/pixel_fusion/cnn/net/net.4/Mul",
+          "/pixel_fusion/cnn/net/net.4/Add",
+          "/pixel_fusion/smooth/smooth.0/StatMean0",
+          "/pixel_fusion/smooth/smooth.0/StatMean1",
+          "/pixel_fusion/smooth/smooth.0/StatSub",
+          "/pixel_fusion/smooth/smooth.0/StatSquare",
+          "/pixel_fusion/smooth/smooth.0/StatVar0",
+          "/pixel_fusion/smooth/smooth.0/StatVar1",
+          "/pixel_fusion/smooth/smooth.0/StatEpsilonAdd",
+          "/pixel_fusion/smooth/smooth.0/StatSqrt",
+          "/pixel_fusion/smooth/smooth.0/StatDiv",
+          "/pixel_fusion/smooth/smooth.0/Mul",
+          "/pixel_fusion/smooth/smooth.0/Add"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/visual_encoder/input_proj.1/input_proj.1.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/visual_encoder/input_proj.1/input_proj.1.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/visual_encoder/input_proj.2/input_proj.2.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/visual_encoder/input_proj.2/input_proj.2.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/visual_encoder/input_proj.3/input_proj.3.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/visual_encoder/input_proj.3/input_proj.3.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/fpn/output.0/output.0.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/fpn/output.0/output.0.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/fpn/output.1/output.1.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/fpn/output.1/output.1.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/fpn/output.2/output.2.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/fpn/output.2/output.2.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/cnn/net/net.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/cnn/net/net.1/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/cnn/net/net.3/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/cnn/net/net.4/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/pixel_fusion/fpn_proj/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/pixel_fusion/smooth/smooth.0/Add_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "op_types": [
+          "Conv",
+          "FullyConnected",
+          "Gemm",
+          "MatMul"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8"
+      },
+      {
+        "op_types": [
+          "Reshape",
+          "Transpose",
+          "Gather",
+          "Slice",
+          "Split",
+          "Concat",
+          "Squeeze",
+          "Unsqueeze",
+          "Expand",
+          "Flatten"
+        ],
+        "data_type": "U16"
+      },
+      {
+        "layer_names": [
+          "/visual_encoder/input_proj.0/input_proj.0.1/Reshape",
+          "/visual_encoder/input_proj.0/input_proj.0.1/StatVarReshape",
+          "/visual_encoder/input_proj.0/input_proj.0.1/Reshape_1",
+          "/visual_encoder/input_proj.1/input_proj.1.1/Reshape",
+          "/visual_encoder/input_proj.1/input_proj.1.1/StatVarReshape",
+          "/visual_encoder/input_proj.1/input_proj.1.1/Reshape_1",
+          "/visual_encoder/input_proj.2/input_proj.2.1/Reshape",
+          "/visual_encoder/input_proj.2/input_proj.2.1/StatVarReshape",
+          "/visual_encoder/input_proj.2/input_proj.2.1/Reshape_1",
+          "/visual_encoder/input_proj.3/input_proj.3.1/Reshape",
+          "/visual_encoder/input_proj.3/input_proj.3.1/StatVarReshape",
+          "/visual_encoder/input_proj.3/input_proj.3.1/Reshape_1",
+          "/pixel_fusion/fpn/output.0/output.0.1/Reshape",
+          "/pixel_fusion/fpn/output.0/output.0.1/StatVarReshape",
+          "/pixel_fusion/fpn/output.0/output.0.1/Reshape_1",
+          "/pixel_fusion/fpn/output.1/output.1.1/Reshape",
+          "/pixel_fusion/fpn/output.1/output.1.1/StatVarReshape",
+          "/pixel_fusion/fpn/output.1/output.1.1/Reshape_1",
+          "/pixel_fusion/fpn/output.2/output.2.1/Reshape",
+          "/pixel_fusion/fpn/output.2/output.2.1/StatVarReshape",
+          "/pixel_fusion/fpn/output.2/output.2.1/Reshape_1",
+          "/pixel_fusion/cnn/net/net.1/Reshape",
+          "/pixel_fusion/cnn/net/net.1/StatVarReshape",
+          "/pixel_fusion/cnn/net/net.1/Reshape_1",
+          "/pixel_fusion/cnn/net/net.4/Reshape",
+          "/pixel_fusion/cnn/net/net.4/StatVarReshape",
+          "/pixel_fusion/cnn/net/net.4/Reshape_1",
+          "/pixel_fusion/smooth/smooth.0/Reshape",
+          "/pixel_fusion/smooth/smooth.0/StatVarReshape",
+          "/pixel_fusion/smooth/smooth.0/Reshape_1"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "layer_names": [
+          "mask_projection_product",
+          "mask_projection_sum"
+        ],
+        "data_type": "U16",
+        "output_data_type": "U16"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": false,
+    "precision_analysis": false,
+    "disable_auto_refine_scale": true
+  },
+  "input_processors": [
+    {
+      "tensor_name": "image",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_5",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_11",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_17",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_23",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "t_seg",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "box_fourier",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "box_cxcywh",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    }
+  ],
+  "output_processors": [
+    {
+      "tensor_name": "DEFAULT",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}

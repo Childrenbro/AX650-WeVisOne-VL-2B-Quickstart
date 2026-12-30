@@ -1,0 +1,63 @@
+{
+  "model_type": "QuantAxModel",
+  "npu_mode": "NPU3",
+  "input_processors": [
+    {
+      "tensor_name": "image",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_5",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_11",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_17",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "visual_23",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "t_seg",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "box_fourier",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "box_cxcywh",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    }
+  ],
+  "output_processors": [
+    {
+      "tensor_name": "DEFAULT",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}

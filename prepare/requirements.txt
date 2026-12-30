@@ -1,0 +1,14 @@
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.12.1
+tokenizers==0.22.2
+onnx==1.21.0
+onnxruntime==1.27.0
+numpy==2.2.6
+Pillow>=10
+safetensors
+huggingface_hub
+accelerate
+scipy
+qwen-vl-utils
+

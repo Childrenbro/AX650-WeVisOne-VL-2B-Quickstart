@@ -1,0 +1,414 @@
+{
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "onnx_opt": {
+    "save_tensors_data": true
+  },
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "image",
+        "calibration_dataset": "pixel/calib/decoder_1/input_00.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "pixel_feature",
+        "calibration_dataset": "pixel/calib/decoder_1/input_01.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "query_vector",
+        "calibration_dataset": "pixel/calib/decoder_1/input_02.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      },
+      {
+        "tensor_name": "mask_logits_coarse",
+        "calibration_dataset": "pixel/calib/decoder_1/input_03.tar",
+        "calibration_format": "Numpy",
+        "calibration_size": 8
+      }
+    ],
+    "layer_configs": [
+      {
+        "op_type": "DEFAULT",
+        "data_type": "U16",
+        "weight_data_type": "S8"
+      },
+      {
+        "op_types": [
+          "ReduceMean",
+          "Sqrt",
+          "Softmax",
+          "InstanceNormalization",
+          "LayerNormalization",
+          "Div"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "layer_names": [
+          "/highres_refine/coarse_s2/coarse_s2.1/ReduceMean",
+          "/highres_refine/coarse_s2/coarse_s2.1/ReduceMean_1",
+          "/highres_refine/coarse_s2/coarse_s2.1/Sub",
+          "/highres_refine/coarse_s2/coarse_s2.1/Mul",
+          "/highres_refine/coarse_s2/coarse_s2.1/ReduceMean_2",
+          "/highres_refine/coarse_s2/coarse_s2.1/ReduceMean_3",
+          "/highres_refine/coarse_s2/coarse_s2.1/Add",
+          "/highres_refine/coarse_s2/coarse_s2.1/Sqrt",
+          "/highres_refine/coarse_s2/coarse_s2.1/Div",
+          "/highres_refine/semantic/semantic.1/ReduceMean",
+          "/highres_refine/semantic/semantic.1/ReduceMean_1",
+          "/highres_refine/semantic/semantic.1/Sub",
+          "/highres_refine/semantic/semantic.1/Mul",
+          "/highres_refine/semantic/semantic.1/ReduceMean_2",
+          "/highres_refine/semantic/semantic.1/ReduceMean_3",
+          "/highres_refine/semantic/semantic.1/Add",
+          "/highres_refine/semantic/semantic.1/Sqrt",
+          "/highres_refine/semantic/semantic.1/Div",
+          "/highres_refine/semantic/semantic.1/Mul_1",
+          "/highres_refine/semantic/semantic.1/Add_1",
+          "/highres_refine/rgb_s4/rgb_s4.1/ReduceMean",
+          "/highres_refine/rgb_s4/rgb_s4.1/ReduceMean_1",
+          "/highres_refine/rgb_s4/rgb_s4.1/Sub",
+          "/highres_refine/rgb_s4/rgb_s4.1/Mul",
+          "/highres_refine/rgb_s4/rgb_s4.1/ReduceMean_2",
+          "/highres_refine/rgb_s4/rgb_s4.1/ReduceMean_3",
+          "/highres_refine/rgb_s4/rgb_s4.1/Add",
+          "/highres_refine/rgb_s4/rgb_s4.1/Sqrt",
+          "/highres_refine/rgb_s4/rgb_s4.1/Div",
+          "/highres_refine/rgb_s4/rgb_s4.1/Mul_1",
+          "/highres_refine/rgb_s4/rgb_s4.1/Add_1",
+          "/highres_refine/coarse_s4/coarse_s4.1/ReduceMean",
+          "/highres_refine/coarse_s4/coarse_s4.1/ReduceMean_1",
+          "/highres_refine/coarse_s4/coarse_s4.1/Sub",
+          "/highres_refine/coarse_s4/coarse_s4.1/Mul",
+          "/highres_refine/coarse_s4/coarse_s4.1/ReduceMean_2",
+          "/highres_refine/coarse_s4/coarse_s4.1/ReduceMean_3",
+          "/highres_refine/coarse_s4/coarse_s4.1/Add",
+          "/highres_refine/coarse_s4/coarse_s4.1/Sqrt",
+          "/highres_refine/coarse_s4/coarse_s4.1/Div",
+          "/highres_refine/coarse_s4/coarse_s4.1/Mul_1",
+          "/highres_refine/coarse_s4/coarse_s4.1/Add_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/ReduceMean",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/ReduceMean_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Sub",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Mul",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/ReduceMean_2",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/ReduceMean_3",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Add",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Sqrt",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Div",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Mul_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Add_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/ReduceMean",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/ReduceMean_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Sub",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Mul",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/ReduceMean_2",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/ReduceMean_3",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Add",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Sqrt",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Div",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Mul_1",
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Add_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/ReduceMean",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/ReduceMean_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Sub",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Mul",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/ReduceMean_2",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/ReduceMean_3",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Add",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Sqrt",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Div",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Mul_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Add_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/ReduceMean",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/ReduceMean_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Sub",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Mul",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/ReduceMean_2",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/ReduceMean_3",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Add",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Sqrt",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Div",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Mul_1",
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Add_1",
+          "/highres_refine/coarse_s2/coarse_s2.1/Mul_1",
+          "/highres_refine/coarse_s2/coarse_s2.1/Add_1",
+          "/highres_refine/rgb_s2/rgb_s2.1/ReduceMean",
+          "/highres_refine/rgb_s2/rgb_s2.1/ReduceMean_1",
+          "/highres_refine/rgb_s2/rgb_s2.1/Sub",
+          "/highres_refine/rgb_s2/rgb_s2.1/Mul",
+          "/highres_refine/rgb_s2/rgb_s2.1/ReduceMean_2",
+          "/highres_refine/rgb_s2/rgb_s2.1/ReduceMean_3",
+          "/highres_refine/rgb_s2/rgb_s2.1/Add",
+          "/highres_refine/rgb_s2/rgb_s2.1/Sqrt",
+          "/highres_refine/rgb_s2/rgb_s2.1/Div",
+          "/highres_refine/rgb_s2/rgb_s2.1/Mul_1",
+          "/highres_refine/rgb_s2/rgb_s2.1/Add_1",
+          "/highres_refine/previous_s2/previous_s2.1/ReduceMean",
+          "/highres_refine/previous_s2/previous_s2.1/ReduceMean_1",
+          "/highres_refine/previous_s2/previous_s2.1/Sub",
+          "/highres_refine/previous_s2/previous_s2.1/Mul",
+          "/highres_refine/previous_s2/previous_s2.1/ReduceMean_2",
+          "/highres_refine/previous_s2/previous_s2.1/ReduceMean_3",
+          "/highres_refine/previous_s2/previous_s2.1/Add",
+          "/highres_refine/previous_s2/previous_s2.1/Sqrt",
+          "/highres_refine/previous_s2/previous_s2.1/Div",
+          "/highres_refine/previous_s2/previous_s2.1/Mul_1",
+          "/highres_refine/previous_s2/previous_s2.1/Add_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/ReduceMean",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/ReduceMean_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Sub",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Mul",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/ReduceMean_2",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/ReduceMean_3",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Add",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Sqrt",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Div",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Mul_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Add_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/ReduceMean",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/ReduceMean_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Sub",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Mul",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/ReduceMean_2",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/ReduceMean_3",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Add",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Sqrt",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Div",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Mul_1",
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Add_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/ReduceMean",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/ReduceMean_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Sub",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Mul",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/ReduceMean_2",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/ReduceMean_3",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Add",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Sqrt",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Div",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Mul_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Add_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/ReduceMean",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/ReduceMean_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Sub",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Mul",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/ReduceMean_2",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/ReduceMean_3",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Add",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Sqrt",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Div",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Mul_1",
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Add_1"
+        ],
+        "data_type": "FP32",
+        "output_data_type": "FP32"
+      },
+      {
+        "op_type": "Conv",
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/Add_6_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.0/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.2/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.0/net/net.3/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.0/Add_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.0/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.2/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s2/blocks_s2.1/net/net.3/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/Add_2_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.0/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.2/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.0/net/net.3/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.0/Add_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.0/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.2/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/blocks_s4/blocks_s4.1/net/net.3/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/coarse_s2/coarse_s2.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/coarse_s2/coarse_s2.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/coarse_s4/coarse_s4.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/coarse_s4/coarse_s4.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/previous_s2/previous_s2.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/previous_s2/previous_s2.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/rgb_s2/rgb_s2.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/rgb_s2/rgb_s2.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/rgb_s4/rgb_s4.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/rgb_s4/rgb_s4.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "start_tensor_names": [
+          "/highres_refine/semantic/semantic.0/Conv_output_0"
+        ],
+        "end_tensor_names": [
+          "/highres_refine/semantic/semantic.1/Add_1_output_0"
+        ],
+        "data_type": "FP32"
+      },
+      {
+        "op_types": [
+          "Add",
+          "Mul",
+          "Concat"
+        ],
+        "data_type": "U16"
+      },
+      {
+        "layer_names": [
+          "op_14:onnx.Gelu",
+          "op_13:onnx.Gelu",
+          "op_10:onnx.Gelu",
+          "op_5:onnx.Gelu",
+          "op_6:onnx.Gelu",
+          "op_7:onnx.Gelu",
+          "op_8:onnx.Gelu",
+          "op_9:onnx.Gelu",
+          "op_12:onnx.Gelu",
+          "op_11:onnx.Gelu",
+          "op_1:onnx.Gelu",
+          "op_2:onnx.Gelu",
+          "op_3:onnx.Gelu",
+          "op_4:onnx.Gelu"
+        ],
+        "data_type": "U16"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "enable_smooth_quant": false,
+    "precision_analysis": false,
+    "disable_auto_refine_scale": true,
+    "precision_analysis_method": "EndToEnd",
+    "precision_analysis_mode": "Reference"
+  },
+  "input_processors": [
+    {
+      "tensor_name": "image",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "pixel_feature",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "query_vector",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    },
+    {
+      "tensor_name": "mask_logits_coarse",
+      "src_dtype": "FP32",
+      "src_layout": "NCHW",
+      "tensor_layout": "NCHW"
+    }
+  ],
+  "output_processors": [
+    {
+      "tensor_name": "DEFAULT",
+      "output_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 0
+  }
+}
